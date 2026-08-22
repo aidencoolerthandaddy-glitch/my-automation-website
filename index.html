@@ -1,1 +1,963 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Aiden Automations builds practical business automation, CRM workflows, lead follow-up, SMS and email automation, integrations, and voice AI for service businesses." />
+<meta name="keywords" content="business automation services, AI automation services, workflow automation, CRM automation, lead follow-up automation, SMS automation, appointment automation, missed call text back, voice AI receptionist" />
+<meta property="og:title" content="Aiden Automations | Practical Business Automation" />
+<meta property="og:description" content="Custom automation for businesses that depend on leads, calls, appointments, and customer communication." />
+<title>Aiden Automations | Business & AI Automation</title>
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B1220;--navy2:#080D17;--blue:#2563EB;--blue-hover:#1d4ed8;--cyan:#38BDF8;
+  --white:#FFFFFF;--light:#F8FAFC;--dark:#111827;--muted:#5A6270;--border:#E3E6EB;
+  --radius:12px;--radius-lg:20px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:17px;line-height:1.7;color:var(--dark);background:var(--white);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:underline;text-underline-offset:4px;transition:color .2s}
+a:hover{color:var(--blue-hover)}
+img{max-width:100%;display:block}
+ul{list-style:none}
 
+/* ===== LAYOUT ===== */
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.section{padding:100px 0}
+.section--tint{background:var(--light)}
+.section--dark{background:var(--navy);color:#fff}
+.section-heading{max-width:720px}
+.section-heading h2{font-size:clamp(28px,4vw,48px);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.section-heading p{margin-top:20px;font-size:19px;line-height:1.7;color:var(--muted)}
+.section--dark .section-heading p{color:#cbd5e1}
+.eyebrow{display:inline-block;margin-bottom:16px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--blue)}
+.section--dark .eyebrow{color:var(--cyan)}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;padding:14px 28px;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;border:none;transition:all .2s;font-family:inherit}
+.btn--primary{background:var(--blue);color:#fff;box-shadow:0 8px 24px rgba(37,99,235,.25)}
+.btn--primary:hover{background:var(--blue-hover);color:#fff;transform:translateY(-1px)}
+.btn--ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.btn--ghost:hover{background:rgba(255,255,255,.08);color:#fff}
+.btn--white{background:#fff;color:var(--blue)}
+.btn--white:hover{background:#f1f5f9;color:var(--blue)}
+.btn--lg{padding:16px 36px;font-size:17px}
+
+/* ===== HEADER / NAV ===== */
+.header{position:sticky;top:0;z-index:100;background:rgba(11,18,32,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.header__inner{max-width:1200px;margin:0 auto;padding:0 20px;height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.logo__mark{width:36px;height:36px;border-radius:8px;background:var(--blue);display:grid;place-items:center;font-weight:800;font-size:18px}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{color:#cbd5e1;text-decoration:none;font-size:15px;transition:color .2s}
+.nav a:hover,.nav a.active{color:#fff}
+.nav a.active{color:var(--cyan)}
+.nav .btn{margin-left:4px}
+.menu-toggle{display:none;background:none;border:none;color:#fff;cursor:pointer;padding:8px}
+.mobile-nav{display:none;flex-direction:column;gap:4px;padding:16px 20px 24px;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.mobile-nav a{color:#e2e8f0;text-decoration:none;padding:12px;border-radius:8px;font-size:16px}
+.mobile-nav a:hover{background:rgba(255,255,255,.06)}
+.mobile-nav .btn{margin-top:8px}
+
+/* ===== HERO ===== */
+.hero{background:var(--navy);color:#fff;padding:80px 0 100px;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;top:-200px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(37,99,235,.15),transparent 70%);pointer-events:none}
+.hero__grid{max-width:1200px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative}
+.hero__eyebrow{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--cyan);margin-bottom:20px}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700;line-height:1.05;letter-spacing:-.03em}
+.hero h1 span{color:var(--cyan)}
+.hero__sub{margin-top:28px;font-size:19px;line-height:1.7;color:#cbd5e1;max-width:560px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
+.hero__note{margin-top:28px;font-size:14px;color:#94a3b8}
+
+/* ===== WORKFLOW VISUAL ===== */
+.workflow-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.4);backdrop-filter:blur(8px)}
+.workflow-card__head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.workflow-card__title{font-size:14px;font-weight:500;color:#fff}
+.workflow-card__status{display:flex;align-items:center;gap:8px;font-size:12px;color:#6ee7b7}
+.workflow-card__status .dot{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}
+.wf-step{display:flex;align-items:center;gap:16px;padding:16px;border-radius:var(--radius);background:#111B2E;border:1px solid rgba(255,255,255,.08);margin-bottom:12px;position:relative;opacity:0;transform:translateX(20px);animation:wfSlide .5s forwards}
+.wf-step:nth-child(1){animation-delay:.1s}
+.wf-step:nth-child(2){animation-delay:.25s}
+.wf-step:nth-child(3){animation-delay:.4s}
+.wf-step:nth-child(4){animation-delay:.55s}
+.wf-step:nth-child(5){animation-delay:.7s}
+.wf-step__icon{width:40px;height:40px;border-radius:10px;background:rgba(37,99,235,.2);color:var(--cyan);display:grid;place-items:center;flex-shrink:0}
+.wf-step__icon svg{width:20px;height:20px}
+.wf-step__text h4{font-size:15px;font-weight:600;color:#fff}
+.wf-step__text p{font-size:13px;color:#94a3b8}
+.wf-step__num{margin-left:auto;font-size:12px;font-weight:600;color:var(--cyan)}
+.wf-arrow{text-align:center;color:var(--blue);margin:-4px 0 8px;font-size:18px}
+
+/* ===== BENEFIT CARDS ===== */
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.card{border:1px solid var(--border);background:#fff;border-radius:var(--radius-lg);padding:28px;box-shadow:0 1px 3px rgba(0,0,0,.04);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.card__icon{width:44px;height:44px;border-radius:12px;background:#eff6ff;color:var(--blue);display:grid;place-items:center;margin-bottom:20px}
+.card__icon svg{width:22px;height:22px}
+.card h3{font-size:20px;font-weight:700}
+.card p{margin-top:12px;color:var(--muted);line-height:1.7}
+
+/* ===== LEAD WORKFLOW (7 STEPS) ===== */
+.lead-flow{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:48px}
+.lead-flow__step{border:1px solid var(--border);background:#fff;border-radius:var(--radius);padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.04);text-align:left}
+.lead-flow__num{font-size:12px;font-weight:800;color:var(--blue)}
+.lead-flow__step h4{margin-top:12px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.lead-flow__step p{margin-top:8px;font-size:14px;line-height:1.6;color:var(--muted)}
+.lead-flow__arrow{text-align:center;color:var(--cyan);margin-top:8px;display:none}
+
+/* ===== TRUST + PRICING ===== */
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.pricing-card{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);border-radius:var(--radius-lg);padding:28px}
+.pricing-card h3{font-size:22px;font-weight:700;color:#fff}
+.pricing-card p{margin-top:12px;color:#cbd5e1}
+.pricing-card ul{margin:24px 0;display:grid;gap:10px}
+.pricing-card li{font-size:15px;color:#cbd5e1}
+.pricing-card li::before{content:"✓ ";color:var(--cyan);font-weight:700}
+
+/* ===== FAQ ===== */
+.faq-grid{display:grid;grid-template-columns:.6fr 1.4fr;gap:48px;margin-top:0}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item:first-child{border-top:1px solid var(--border)}
+.faq-q{width:100%;background:none;border:none;text-align:left;font-weight:600;font-size:18px;padding:22px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--dark);font-family:inherit}
+.faq-q svg{flex-shrink:0;transition:transform .3s;color:var(--blue)}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-item.open .faq-a{max-height:300px}
+.faq-a p{padding-bottom:22px;color:var(--muted);padding-right:32px}
+
+/* ===== CTA BANNER ===== */
+.cta-banner{background:var(--blue);border-radius:var(--radius-lg);padding:56px 40px;text-align:center;color:#fff;box-shadow:0 20px 60px rgba(37,99,235,.3)}
+.cta-banner h2{font-size:clamp(28px,4vw,44px);font-weight:700}
+.cta-banner p{margin:20px auto 0;max-width:560px;font-size:19px;line-height:1.6;color:#dbeafe}
+.cta-banner .btn{margin-top:32px}
+
+/* ===== AUTOMATIONS PAGE ===== */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.filter-btn{border:1px solid var(--border);background:#fff;border-radius:100px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;color:var(--dark)}
+.filter-btn:hover{border-color:var(--blue)}
+.filter-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.auto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.auto-card{border:1px solid var(--border);background:#fff;border-radius:var(--radius-lg);padding:24px;transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.auto-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.auto-card--featured{border-color:var(--blue);background:#f0f7ff;grid-column:span 2}
+.auto-card__head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.auto-card__icon{width:44px;height:44px;border-radius:12px;background:#eff6ff;color:var(--blue);display:grid;place-items:center}
+.auto-card__icon svg{width:22px;height:22px}
+.auto-card__cat{background:#f1f5f9;border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:var(--muted)}
+.auto-card h3{font-size:20px;font-weight:700}
+.auto-card>p{margin-top:12px;color:var(--muted);font-size:15px}
+.auto-card__flow{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.auto-card__flow span{border:1px solid var(--border);background:#fff;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:600}
+.auto-card__best{font-size:14px;color:var(--muted);margin-bottom:20px}
+.auto-card__best strong{color:var(--dark)}
+.auto-card__cta{margin-top:auto;font-weight:600;color:var(--blue);text-decoration:underline;display:inline-flex;align-items:center;gap:8px}
+
+/* ===== INDUSTRIES ===== */
+.ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ind-card{border:1px solid var(--border);background:#fff;border-radius:var(--radius-lg);padding:24px;transition:transform .3s,box-shadow .3s}
+.ind-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.ind-card__icon{color:var(--blue);margin-bottom:20px}
+.ind-card__icon svg{width:28px;height:28px}
+.ind-card h3{font-size:18px;font-weight:700}
+.ind-card p{margin-top:8px;color:var(--muted);font-size:15px}
+.ind-card a{margin-top:20px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+
+/* ===== HOW IT WORKS ===== */
+.process-list{max-width:800px;margin:0 auto}
+.process-item{display:grid;grid-template-columns:120px 1fr;gap:40px;padding:40px 0;border-bottom:1px solid var(--border)}
+.process-item__num{font-size:48px;font-weight:700;color:#dbeafe}
+.process-item h3{font-size:26px;font-weight:700}
+.process-item p{margin-top:12px;font-size:18px;line-height:1.7;color:var(--muted);max-width:560px}
+.process-note{margin-top:16px;background:var(--light);border-radius:var(--radius);padding:16px;font-size:15px;color:var(--muted)}
+
+/* ===== ABOUT ===== */
+.about-grid{display:grid;grid-template-columns:1fr .6fr;gap:48px;align-items:start}
+.about-body h2{font-size:28px;font-weight:700;line-height:1.3}
+.about-body p{margin-top:20px;font-size:18px;line-height:1.8;color:var(--muted);max-width:600px}
+.about-aside{background:var(--navy);border-radius:var(--radius-lg);padding:32px;color:#fff}
+.about-aside h3{font-size:24px;font-weight:700;margin-top:12px}
+.about-aside p{margin-top:16px;color:#cbd5e1;line-height:1.7}
+
+/* ===== CONTACT ===== */
+.contact-grid{display:grid;grid-template-columns:.6fr 1.4fr;gap:40px}
+.contact-info h2{font-size:24px;font-weight:700}
+.contact-info p{margin-top:12px;color:var(--muted)}
+.contact-detail{display:flex;gap:16px;align-items:flex-start;padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;margin-top:16px}
+.contact-detail__icon{color:var(--blue);flex-shrink:0;margin-top:2px}
+.contact-detail__icon svg{width:20px;height:20px}
+.contact-detail__label{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted)}
+.contact-detail__value{font-size:16px}
+.contact-form{border:1px solid var(--border);background:#fff;border-radius:var(--radius-lg);padding:32px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-group{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.form-group label{font-size:14px;font-weight:600}
+.form-group input,.form-group textarea,.form-group select{width:100%;border:1px solid var(--border);border-radius:8px;padding:12px 16px;font-size:16px;font-family:inherit;outline:none;transition:border .2s,box-shadow .2s;background:#fff;color:var(--dark)}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.form-group textarea{min-height:120px;resize:vertical}
+.consent{display:flex;align-items:flex-start;gap:12px;margin-top:20px;font-size:14px;font-weight:400;line-height:1.6;color:var(--muted)}
+.consent input{width:18px;height:18px;margin-top:3px;flex-shrink:0;accent-color:var(--blue);cursor:pointer}
+.form-success{margin-top:16px;font-size:15px;font-weight:600;color:#047857;display:none}
+
+/* ===== LEGAL PAGES ===== */
+.legal-body{max-width:760px;margin:0 auto}
+.legal-body h2{margin-top:40px;font-size:24px;font-weight:700}
+.legal-body h2:first-child{margin-top:0}
+.legal-body p{margin-top:16px;line-height:1.8;color:var(--muted)}
+.legal-highlight{border:2px solid var(--blue);background:#eff6ff;border-radius:var(--radius);padding:24px;font-weight:600;color:var(--dark);margin-bottom:32px}
+
+/* ===== FOOTER ===== */
+.footer{background:var(--navy2);color:#cbd5e1;padding:56px 0 0}
+.footer__grid{max-width:1200px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.footer__brand h3{color:#fff;font-size:18px;font-weight:700;margin-bottom:16px}
+.footer__brand p{font-size:15px;line-height:1.7}
+.footer__brand .area{margin-top:12px;font-size:14px;color:#94a3b8}
+.footer__col h4{color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.footer__col a{display:block;color:#cbd5e1;text-decoration:none;font-size:15px;margin-bottom:12px;transition:color .2s}
+.footer__col a:hover{color:var(--cyan)}
+.footer__bottom{max-width:1200px;margin:0 auto;padding:24px 20px;border-top:1px solid rgba(255,255,255,.08);text-align:center;font-size:14px;color:#64748b;margin-top:40px}
+
+/* ===== PAGE HERO (sub pages) ===== */
+.page-hero{background:var(--navy);color:#fff;padding:80px 0}
+.page-hero__inner{max-width:1200px;margin:0 auto;padding:0 20px}
+.page-hero .eyebrow{color:var(--cyan)}
+.page-hero h1{font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1.1;letter-spacing:-.02em;max-width:800px}
+.page-hero p{margin-top:24px;font-size:19px;line-height:1.7;color:#cbd5e1;max-width:640px}
+
+/* ===== PAGE SYSTEM ===== */
+.page{display:none}
+.page.active{display:block;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes wfSlide{to{opacity:1;transform:translateX(0)}}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes floatSlow{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(1deg)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 30px rgba(37,99,235,.3)}50%{box-shadow:0 0 60px rgba(37,99,235,.5)}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes msgPop{0%{opacity:0;transform:scale(.7) translateY(10px)}60%{transform:scale(1.03)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes typingBounce{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+@keyframes phoneShake{0%,100%{transform:rotate(0)}10%,30%,50%,70%,90%{transform:rotate(-2deg)}20%,40%,60%,80%{transform:rotate(2deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes ringShake{0%,100%{transform:rotate(0)}25%{transform:rotate(15deg)}75%{transform:rotate(-15deg)}}
+@keyframes badgeGlow{0%,100%{box-shadow:0 0 12px rgba(37,99,235,.5)}50%{box-shadow:0 0 24px rgba(37,99,235,.8)}}
+@keyframes orbit{from{transform:rotate(0deg) translateX(120px) rotate(0deg)}to{transform:rotate(360deg) translateX(120px) rotate(-360deg)}}
+
+/* staggered hero text */
+.hero-stagger>*{opacity:0;animation:fadeUp .7s ease forwards}
+.hero-stagger>*:nth-child(1){animation-delay:.1s}
+.hero-stagger>*:nth-child(2){animation-delay:.25s}
+.hero-stagger>*:nth-child(3){animation-delay:.4s}
+.hero-stagger>*:nth-child(4){animation-delay:.55s}
+.hero-stagger>*:nth-child(5){animation-delay:.7s}
+.gradient-text{background:linear-gradient(90deg,#38BDF8,#2563EB,#38BDF8);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gradientShift 4s linear infinite}
+
+/* phone mockup */
+.phone-wrap{position:relative;animation:floatSlow 6s ease-in-out infinite}
+.phone-glow{position:absolute;inset:-40px;background:radial-gradient(circle,rgba(37,99,235,.2),transparent 70%);border-radius:50%;animation:glowPulse 4s ease-in-out infinite;pointer-events:none}
+.phone{position:relative;width:300px;margin:0 auto;background:#0F172A;border:3px solid rgba(255,255,255,.12);border-radius:36px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.05)}
+.phone__notch{width:90px;height:22px;background:#0F172A;border-radius:0 0 14px 14px;margin:0 auto 10px;position:relative;z-index:2}
+.phone__screen{background:#1E293B;border-radius:24px;overflow:hidden;height:480px;position:relative}
+.phone__statusbar{display:flex;justify-content:space-between;align-items:center;padding:8px 18px;font-size:12px;color:#94a3b8;font-weight:600}
+.phone__statusbar svg{width:14px;height:14px}
+.phone__caller{display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(239,68,68,.1);border-bottom:1px solid rgba(239,68,68,.2)}
+.phone__caller__avatar{width:42px;height:42px;border-radius:50%;background:#334155;display:grid;place-items:center;color:#cbd5e1;font-weight:700;font-size:16px;flex-shrink:0}
+.phone__caller__info h4{font-size:15px;color:#fff;font-weight:600}
+.phone__caller__info p{font-size:12px;color:#fca5a5;display:flex;align-items:center;gap:6px}
+.phone__caller__info p::before{content:"";width:8px;height:8px;border-radius:50%;background:#ef4444;animation:pulse 1s infinite}
+.phone__chat{padding:16px;display:flex;flex-direction:column;gap:10px;height:calc(100% - 120px);overflow:hidden}
+.msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:13.5px;line-height:1.5;opacity:0}
+.msg--in{align-self:flex-start;background:#334155;color:#e2e8f0;border-bottom-left-radius:4px;animation:msgPop .4s ease forwards}
+.msg--out{align-self:flex-end;background:#2563EB;color:#fff;border-bottom-right-radius:4px;animation:msgPop .4s ease forwards}
+.msg--in:nth-child(1){animation-delay:1.2s}
+.msg--in:nth-child(2){animation-delay:3.5s}
+.msg--out:nth-child(3){animation-delay:5s}
+.msg--in:nth-child(4){animation-delay:6.5s}
+.msg--out:nth-child(5){animation-delay:8s}
+.typing-dots{display:flex;gap:4px;padding:12px 14px;background:#334155;border-radius:16px;border-bottom-left-radius:4px;align-self:flex-start;width:fit-content;opacity:0;animation:msgPop .3s ease forwards}
+.typing-dots span{width:7px;height:7px;border-radius:50%;background:#94a3b8;animation:typingBounce 1.4s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+.typing-1{animation-delay:.7s}
+.typing-2{animation-delay:5.7s}
+.phone__auto-badge{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(37,99,235,.15);border:1px solid rgba(37,99,235,.4);color:#60a5fa;font-size:11px;font-weight:700;padding:6px 14px;border-radius:100px;display:flex;align-items:center;gap:6px;animation:badgeGlow 2.5s ease-in-out infinite;white-space:nowrap}
+.phone__auto-badge .dot{width:7px;height:7px;border-radius:50%;background:#60a5fa;animation:pulse 1.5s infinite}
+.float-icon{position:absolute;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.float-icon svg{width:18px;height:18px}
+.float-icon--1{top:-10px;right:-30px;animation:float 5s ease-in-out infinite}
+.float-icon--2{bottom:60px;left:-50px;animation:floatSlow 7s ease-in-out infinite}
+.float-icon--3{bottom:-10px;right:-10px;animation:float 6s ease-in-out infinite .5s}
+.float-icon--1 svg{color:#fbbf24}
+.float-icon--2 svg{color:#34d399}
+.float-icon--3 svg{color:#38BDF8}
+
+/* enhanced card hover */
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(37,99,235,.05),transparent);transition:left .6s}
+.card:hover::after{left:100%}
+.auto-card{position:relative;overflow:hidden}
+.auto-card::after{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(37,99,235,.06),transparent);transition:left .6s}
+.auto-card:hover::after{left:100%}
+
+/* animated stat-like elements */
+.live-dot{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#6ee7b7}
+.live-dot .dot{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulse 1.5s infinite}
+
+/* section heading stagger */
+.section-heading .eyebrow{animation:fadeUp .6s ease forwards;opacity:0;animation-delay:.1s}
+.section-heading h2{animation:fadeUp .6s ease forwards;opacity:0;animation-delay:.2s}
+.section-heading p:not(.eyebrow){animation:fadeUp .6s ease forwards;opacity:0;animation-delay:.3s}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .hero__grid{grid-template-columns:1fr;gap:40px}
+  .lead-flow{grid-template-columns:repeat(2,1fr)}
+  .auto-grid{grid-template-columns:repeat(2,1fr)}
+  .auto-card--featured{grid-column:span 2}
+  .ind-grid{grid-template-columns:repeat(2,1fr)}
+  .faq-grid{grid-template-columns:1fr;gap:0}
+  .about-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .footer__grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .nav{display:none}
+  .menu-toggle{display:block}
+  .cards-grid{grid-template-columns:1fr}
+  .trust-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .auto-grid{grid-template-columns:1fr}
+  .auto-card--featured{grid-column:span 1}
+  .ind-grid{grid-template-columns:1fr}
+  .lead-flow{grid-template-columns:1fr}
+  .process-item{grid-template-columns:1fr;gap:8px}
+  .process-item__num{font-size:36px}
+  .form-row{grid-template-columns:1fr}
+  .footer__grid{grid-template-columns:1fr}
+  .section{padding:60px 0}
+  .hero{padding:60px 0 80px}
+  .cta-banner{padding:40px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header__inner">
+    <a class="logo" href="#" onclick="goPage('home')">
+      <span class="logo__mark">A</span>
+      <span>Aiden Automations</span>
+    </a>
+    <nav class="nav">
+      <a href="#" onclick="goPage('home')">Home</a>
+      <a href="#" onclick="goPage('automations')">Automations</a>
+      <a href="#" onclick="goPage('industries')">Industries</a>
+      <a href="#" onclick="goPage('how-it-works')">How It Works</a>
+      <a href="#" onclick="goPage('about')">About</a>
+      <a href="#" onclick="goPage('contact')">Contact</a>
+      <button class="btn btn--primary" onclick="goPage('contact')">Book a Free Consultation</button>
+    </nav>
+    <button class="menu-toggle" onclick="toggleMenu()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#" onclick="goPage('home')">Home</a>
+    <a href="#" onclick="goPage('automations')">Automations</a>
+    <a href="#" onclick="goPage('industries')">Industries</a>
+    <a href="#" onclick="goPage('how-it-works')">How It Works</a>
+    <a href="#" onclick="goPage('about')">About</a>
+    <a href="#" onclick="goPage('contact')">Contact</a>
+    <button class="btn btn--primary" onclick="goPage('contact')">Book a Free Consultation</button>
+  </div>
+</header>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__grid">
+      <div class="hero-stagger">
+        <p class="hero__eyebrow">Practical automation for service businesses</p>
+        <h1>Automate the Busywork. <span class="gradient-text">Grow Your Business.</span></h1>
+        <p class="hero__sub">We build custom AI and business automations that help service businesses capture leads, respond faster, follow up automatically, and eliminate repetitive work.</p>
+        <div class="hero__cta">
+          <button class="btn btn--primary btn--lg" onclick="goPage('contact')">Book a Free Consultation →</button>
+          <button class="btn btn--ghost btn--lg" onclick="goPage('automations')">Explore Our Automations</button>
+        </div>
+        <p class="hero__note"><span class="live-dot"><span class="dot"></span> Automation active</span> &nbsp;•&nbsp; Based in Delaware • Serving Columbus and surrounding areas</p>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone-glow"></div>
+        <div class="float-icon float-icon--1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Text sent</div>
+        <div class="float-icon float-icon--2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Lead saved</div>
+        <div class="float-icon float-icon--3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Booked</div>
+        <div class="phone">
+          <div class="phone__notch"></div>
+          <div class="phone__screen">
+            <div class="phone__statusbar">
+              <span>9:41 AM</span>
+              <div style="display:flex;gap:6px;align-items:center">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22h20M4 12v8M10 12v8M16 12v8M20 18v2M2 12l10-8 10 8"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+                <span style="font-size:11px">96%</span>
+              </div>
+            </div>
+            <div class="phone__caller">
+              <div class="phone__caller__avatar">JD</div>
+              <div class="phone__caller__info">
+                <h4>John D. — (614) 555-0192</h4>
+                <p>Missed call • just now</p>
+              </div>
+            </div>
+            <div class="phone__chat">
+              <div class="typing-dots typing-1"><span></span><span></span><span></span></div>
+              <div class="msg msg--in">Hi John! Sorry we missed your call 😊 How can we help you today?</div>
+              <div class="msg msg--out">Hey, I need a quote for a repair ASAP</div>
+              <div class="typing-dots typing-2"><span></span><span></span><span></span></div>
+              <div class="msg msg--in">Happy to help! What type of repair? We can get someone out today.</div>
+              <div class="msg msg--out">Perfect — can I book a time?</div>
+            </div>
+            <div class="phone__auto-badge"><span class="dot"></span> Automated response sent in 8 seconds</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Why automation matters</p>
+        <h2>Your Business Shouldn't Depend on Manual Follow-Up.</h2>
+        <p>Every missed call, unanswered lead, forgotten follow-up, and repetitive data-entry task can cost time and opportunities. We build automated workflows that handle these processes for you.</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card reveal"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3>Respond Faster</h3><p>Automatically respond to leads and customers when they contact your business.</p></div>
+        <div class="card reveal"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div><h3>Follow Up Consistently</h3><p>Make sure leads and customers receive the right message at the right time.</p></div>
+        <div class="card reveal"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>Save Time</h3><p>Automate repetitive work so your team can focus on higher-value tasks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED LEAD WORKFLOW -->
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Featured automation</p>
+        <h2>What Happens When a New Lead Contacts Your Business?</h2>
+        <p>Instead of manually moving information between forms, CRMs, text messages, and calendars, the entire process can happen automatically.</p>
+      </div>
+      <div class="lead-flow">
+        <div class="lead-flow__step reveal"><span class="lead-flow__num">01</span><h4>Lead submits form</h4><p>A potential customer fills out a website form or contacts the business.</p></div>
+        <div class="lead-flow__step reveal"><span class="lead-flow__num">02</span><h4>Lead enters CRM</h4><p>The lead is automatically created and organized inside the CRM.</p></div>
+        <div class="lead-flow__step reveal"><span class="lead-flow__num">03</span><h4>Instant response</h4><p>The customer receives an automated SMS or email.</p></div>
+        <div class="lead-flow__step reveal"><span class="lead-flow__num">04</span><h4>Lead is qualified</h4><p>The system can collect information and determine what the customer needs.</p></div>
+        <div class="lead-flow__step reveal"><span class="lead-flow__num">05</span><h4>Team is notified</h4><p>The appropriate employee receives a notification.</p></div>
+        <div class="lead-flow__step reveal"><span class="lead-flow__num">06</span><h4>Appointment is booked</h4><p>The customer can schedule an appointment.</p></div>
+        <div class="lead-flow__step reveal"><span class="lead-flow__num">07</span><h4>Automatic follow-up</h4><p>The system continues following up according to the workflow.</p></div>
+      </div>
+      <button class="btn btn--primary btn--lg reveal" style="margin-top:40px" onclick="goPage('contact')">Build This For My Business</button>
+    </div>
+  </section>
+
+  <!-- TRUST + PRICING -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">How we work</p>
+        <h2>Clear. Practical. Customized.</h2>
+      </div>
+      <div class="trust-grid">
+        <div class="card reveal"><h3>Transparent</h3><p>Clear communication about what we're building and how it works.</p></div>
+        <div class="card reveal"><h3>Customized</h3><p>Workflows designed around your business instead of forcing your business into a generic system.</p></div>
+        <div class="card reveal"><h3>Practical</h3><p>Automation focused on solving real business problems and reducing repetitive work.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Flexible scope</p>
+        <h2>Automation Packages</h2>
+        <p>Every business is different. Final pricing depends on the workflow, tools, complexity, and scope.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card reveal"><h3>Starter Automation</h3><p>For businesses that need one or two essential workflows.</p><ul><li>Missed call text-back</li><li>Review requests</li><li>Appointment reminders</li><li>Basic lead response</li></ul><a href="#" onclick="goPage('contact');return false">Get a Quote →</a></div>
+        <div class="pricing-card reveal"><h3>Growth Automation</h3><p>For businesses ready to automate multiple areas of their customer journey.</p><ul><li>Lead capture</li><li>CRM automation</li><li>Follow-up</li><li>Appointment automation</li><li>Client onboarding</li></ul><a href="#" onclick="goPage('contact');return false">Get a Quote →</a></div>
+        <div class="pricing-card reveal"><h3>Custom Automation</h3><p>For businesses that need advanced workflows, AI, integrations, or multi-system automation.</p><ul><li>Voice AI</li><li>API integrations</li><li>Complex CRM workflows</li><li>AI routing</li><li>Multi-step automations</li></ul><a href="#" onclick="goPage('contact');return false">Talk to Us →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <div class="faq-grid">
+        <div class="section-heading reveal" style="position:sticky;top:100px">
+          <p class="eyebrow">FAQ</p>
+          <h2>Common Questions, Clear Answers.</h2>
+          <p>Honest guidance about what automation can do and what affects the scope.</p>
+        </div>
+        <div id="faqList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section--tint">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <p style="font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#dbeafe;margin-bottom:12px">Free automation audit</p>
+        <h2>Not Sure What You Should Automate?</h2>
+        <p>Tell us what takes up too much of your team's time. We'll help identify repetitive processes that could potentially be automated.</p>
+        <button class="btn btn--white btn--lg" onclick="goPage('contact')">Get a Free Automation Audit</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== AUTOMATIONS PAGE ===== -->
+<div class="page" id="page-automations">
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <p class="eyebrow">What we build</p>
+      <h1>Automation Built Around Your Business</h1>
+      <p>We don't sell one-size-fits-all software. We build workflows around the way your business actually operates.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="filters" id="filters"></div>
+      <div class="auto-grid" id="autoGrid"></div>
+    </div>
+  </section>
+  <section class="section section--tint">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <h2>Not Sure What You Should Automate?</h2>
+        <p>Tell us what takes up too much of your team's time. We'll help identify repetitive processes that could potentially be automated.</p>
+        <button class="btn btn--white btn--lg" onclick="goPage('contact')">Get a Free Automation Audit</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== INDUSTRIES PAGE ===== -->
+<div class="page" id="page-industries">
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <p class="eyebrow">Industries</p>
+      <h1>Built for Businesses That Depend on Leads, Calls, and Appointments.</h1>
+      <p>Every business operates differently. We customize workflows around your existing tools, processes, and goals.</p>
+    </div>
+  </section>
+  <section class="section section--tint">
+    <div class="container">
+      <div class="ind-grid" id="indGrid"></div>
+    </div>
+  </section>
+  <section class="section section--tint" style="padding-top:0">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <h2>Not Sure What You Should Automate?</h2>
+        <p>Tell us what takes up too much of your team's time. We'll help identify repetitive processes that could potentially be automated.</p>
+        <button class="btn btn--white btn--lg" onclick="goPage('contact')">Get a Free Automation Audit</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== HOW IT WORKS PAGE ===== -->
+<div class="page" id="page-how-it-works">
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <p class="eyebrow">Our process</p>
+      <h1>From Manual Process to Working Automation.</h1>
+      <p>A straightforward approach to understanding, building, testing, and improving the systems your business relies on.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="process-list">
+        <div class="process-item reveal"><span class="process-item__num">01</span><div><h3>Discover</h3><p>We learn how your business currently handles leads, customers, appointments, and repetitive tasks.</p></div></div>
+        <div class="process-item reveal"><span class="process-item__num">02</span><div><h3>Design</h3><p>We identify opportunities for automation and design a workflow around your specific business process.</p></div></div>
+        <div class="process-item reveal"><span class="process-item__num">03</span><div><h3>Build</h3><p>We connect your tools and build the automation workflow.</p><div class="process-note">We only connect and automate actions that are agreed upon and supported by your tools.</div></div></div>
+        <div class="process-item reveal"><span class="process-item__num">04</span><div><h3>Launch & Optimize</h3><p>We test the workflow, launch it, monitor it, and make improvements as needed.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tint">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <h2>Not Sure What You Should Automate?</h2>
+        <p>Tell us what takes up too much of your team's time. We'll help identify repetitive processes that could potentially be automated.</p>
+        <button class="btn btn--white btn--lg" onclick="goPage('contact')">Get a Free Automation Audit</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== ABOUT PAGE ===== -->
+<div class="page" id="page-about">
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <p class="eyebrow">About Aiden Automations</p>
+      <h1>Practical Automation for Modern Businesses.</h1>
+      <p>Straightforward systems that help service businesses respond faster, stay organized, and spend less time on repetitive work.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-body reveal">
+          <h2>I build automated follow-up systems for small businesses.</h2>
+          <p>Most small businesses lose customers for boring reasons—a call goes unanswered at lunch, a form sits for two days, or a quote never gets chased. That's a follow-up problem, not a marketing problem, and it's fixable.</p>
+          <p>Aiden Automations helps businesses simplify repetitive processes through automation, AI, CRM workflows, integrations, and automated customer communication. My goal is simple: build practical systems that save time, improve responsiveness, and help businesses operate more efficiently.</p>
+          <p>I'm based in Delaware and serve Columbus and surrounding areas.</p>
+          <button class="btn btn--primary" style="margin-top:24px" onclick="goPage('contact')">Get a free 10-minute audit</button>
+        </div>
+        <aside class="about-aside reveal">
+          <p class="eyebrow">What guides the work</p>
+          <h3>No inflated claims. No generic system.</h3>
+          <p>Clear communication, workflows shaped around your actual process, and honest boundaries around what each automation can do.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== CONTACT PAGE ===== -->
+<div class="page" id="page-contact">
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <p class="eyebrow">Let's talk</p>
+      <h1>Request an Automation Consultation</h1>
+      <p>Tell me where work gets repetitive, leads slow down, or information falls through the cracks.</p>
+    </div>
+  </section>
+  <section class="section section--tint">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h2>Contact Aiden Automations</h2>
+          <p>Service area: Delaware, Columbus, and surrounding areas.</p>
+          <p>Business hours: By appointment.</p>
+          <div class="contact-detail"><div class="contact-detail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><p class="contact-detail__label">Email</p><a href="mailto:aidenmarcotte0823@gmail.com">aidenmarcotte0823@gmail.com</a></div></div>
+          <div class="contact-detail"><div class="contact-detail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><p class="contact-detail__label">Phone</p><a href="tel:+13802698070">(380) 269-8070</a></div></div>
+          <div class="contact-detail"><div class="contact-detail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><p class="contact-detail__label">Address</p><p class="contact-detail__value">Balmoral Dr, Delaware, OH 43035</p></div></div>
+        </div>
+        <form class="contact-form reveal" id="contactForm" onsubmit="return false">
+          <div class="form-row">
+            <div class="form-group"><label>Name *</label><input required placeholder="Your name" /></div>
+            <div class="form-group"><label>Business Name</label><input placeholder="Business name" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Email *</label><input required type="email" placeholder="you@example.com" /></div>
+            <div class="form-group"><label>Phone</label><input type="tel" placeholder="(000) 000-0000" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Website</label><input placeholder="https://..." /></div>
+            <div class="form-group"><label>Industry</label><input placeholder="Your industry" /></div>
+          </div>
+          <div class="form-group"><label>What would you like to automate? *</label><textarea required placeholder="Tell us about the process..."></textarea></div>
+          <div class="form-group"><label>What software/tools do you currently use?</label><input placeholder="CRM, scheduling, etc." /></div>
+          <div class="form-group"><label>Estimated number of leads/customers per month</label><input placeholder="e.g. 50-100" /></div>
+          <div class="form-group"><label>Additional information</label><textarea placeholder="Anything else we should know?" style="min-height:80px"></textarea></div>
+          <label class="consent"><input type="checkbox" /> <span>I consent to receive text messages from Aiden Automations about my enquiry. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. See our <a href="#" onclick="goPage('privacy-policy');return false">Privacy Policy</a> and <a href="#" onclick="goPage('terms-of-service');return false">Terms of Service</a>.</span></label>
+          <label class="consent"><input type="checkbox" /> <span>I'd also like to receive occasional emails about services and updates. You can unsubscribe at any time.</span></label>
+          <button class="btn btn--primary btn--lg" type="submit" style="margin-top:24px;width:100%" onclick="showSuccess()">Request Automation Consultation</button>
+          <p class="form-success" id="formSuccess">Thank you—your consultation request is ready for review.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== PRIVACY POLICY ===== -->
+<div class="page" id="page-privacy-policy">
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <p class="eyebrow">Legal</p>
+      <h1>Privacy Policy</h1>
+      <p>Last updated: August 22, 2026</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="legal-body">
+        <p class="legal-highlight">Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes. All other categories of data are subject to the terms of this privacy policy.</p>
+        <h2>Information we collect</h2>
+        <p>Aiden Automations may collect information you provide, including your name, business name, email, phone number, website, industry, enquiry details, and information about the tools or processes you use. We may also collect basic website usage information such as browser type, device information, pages viewed, and referring source.</p>
+        <h2>How information is used</h2>
+        <p>We use information to respond to enquiries, provide requested services, prepare proposals, communicate about projects, operate and improve this website, maintain security, and comply with legal obligations. Optional marketing email or SMS communications are sent only where appropriate consent has been provided.</p>
+        <h2>Storage and protection</h2>
+        <p>Information is stored using reasonable administrative and technical safeguards. No internet transmission or storage method is completely secure, and we cannot guarantee absolute security.</p>
+        <h2>Service providers</h2>
+        <p>We may use service providers that support hosting, communications, forms, CRM functions, analytics, and service delivery. They may process information only as needed to provide those services or comply with law.</p>
+        <h2>Access, correction, and deletion</h2>
+        <p>You may request access to, correction of, or deletion of your personal information by contacting Aiden Automations at <a href="mailto:aidenmarcotte0823@gmail.com">aidenmarcotte0823@gmail.com</a> or <a href="tel:+13802698070">(380) 269-8070</a>. We may retain information where required for legal, security, or legitimate business purposes.</p>
+        <h2>Contact</h2>
+        <p>Aiden Automations<br/>Balmoral Dr, Delaware, OH 43035<br/>aidenmarcotte0823@gmail.com<br/>(380) 269-8070</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== TERMS OF SERVICE ===== -->
+<div class="page" id="page-terms-of-service">
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <p class="eyebrow">Legal</p>
+      <h1>Terms of Service</h1>
+      <p>Last updated: August 22, 2026</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="legal-body">
+        <h2>Services</h2>
+        <p>Aiden Automations provides business automation consulting, workflow design, CRM automation, SMS and email automation, integrations, and related implementation or support as described in each client's written proposal. Features and actions are limited to the agreed scope and the capabilities of the connected software.</p>
+        <h2>Customer responsibilities</h2>
+        <p>Customers must provide accurate information, timely access to approved systems, required permissions, and lawful content. Customers are responsible for reviewing workflows, maintaining their accounts, and using all services in compliance with applicable laws, consent requirements, and platform terms.</p>
+        <h2>Payments and cancellation</h2>
+        <p>The setup fee is due in full before work begins and is non-refundable once work has commenced; monthly service fees are billed in advance; either party may cancel with 30 days written notice; specific fees and schedule are as set out in each client's written proposal, which takes precedence over these general terms.</p>
+        <h2>Acceptable use</h2>
+        <p>Services may not be used for unlawful, deceptive, abusive, infringing, or unsolicited communications. Customers must obtain required consent before sending automated email, SMS, or voice communications.</p>
+        <h2>Limitation of liability</h2>
+        <p>To the fullest extent permitted by law, Aiden Automations will not be liable for indirect, incidental, special, consequential, or lost-profit damages. Total liability related to a service will not exceed the fees paid for that service during the three months before the event giving rise to the claim.</p>
+        <h2>General terms and governing law</h2>
+        <p>These terms and the applicable written proposal form the agreement between the parties. If a provision is unenforceable, the remaining provisions continue in effect. These terms are governed by the laws of the State of Ohio, without regard to conflict-of-law principles.</p>
+        <h2>Contact</h2>
+        <p>Aiden Automations<br/>Balmoral Dr, Delaware, OH 43035<br/>aidenmarcotte0823@gmail.com<br/>(380) 269-8070</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== SMS TERMS ===== -->
+<div class="page" id="page-sms-terms">
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <p class="eyebrow">Legal</p>
+      <h1>SMS Terms</h1>
+      <p>Last updated: August 22, 2026</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="legal-body">
+        <h2>Program description</h2>
+        <p>If you voluntarily opt in, Aiden Automations may send text messages related to your enquiry, requested consultation, service updates, scheduling, or an active customer relationship. Consent is not a condition of purchase.</p>
+        <h2>Message frequency and charges</h2>
+        <p>Message frequency varies based on your enquiry and interactions. Message and data rates may apply where applicable. Your mobile carrier is not responsible for delayed or undelivered messages.</p>
+        <h2>Opting out and assistance</h2>
+        <p>Reply STOP to opt out at any time. After opting out, you may receive one confirmation message. Reply HELP for assistance, email <a href="mailto:aidenmarcotte0823@gmail.com">aidenmarcotte0823@gmail.com</a>, or call <a href="tel:+13802698070">(380) 269-8070</a>.</p>
+        <h2>Privacy</h2>
+        <p>Information is handled according to our <a href="#" onclick="goPage('privacy-policy');return false">Privacy Policy</a>. Mobile opt-in information is not shared for third-party marketing or promotional purposes.</p>
+        <h2>Contact</h2>
+        <p>Aiden Automations<br/>Balmoral Dr, Delaware, OH 43035<br/>aidenmarcotte0823@gmail.com<br/>(380) 269-8070</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div class="footer__brand">
+      <h3>Aiden Automations</h3>
+      <p>Business automation built around the way you work.</p>
+      <p class="area">Serving Delaware, Columbus, and surrounding areas.</p>
+    </div>
+    <div class="footer__col">
+      <h4>Navigation</h4>
+      <a href="#" onclick="goPage('home');return false">Home</a>
+      <a href="#" onclick="goPage('automations');return false">Automations</a>
+      <a href="#" onclick="goPage('industries');return false">Industries</a>
+      <a href="#" onclick="goPage('how-it-works');return false">How It Works</a>
+      <a href="#" onclick="goPage('about');return false">About</a>
+      <a href="#" onclick="goPage('contact');return false">Contact</a>
+    </div>
+    <div class="footer__col">
+      <h4>Legal</h4>
+      <a href="#" onclick="goPage('privacy-policy');return false">Privacy Policy</a>
+      <a href="#" onclick="goPage('terms-of-service');return false">Terms of Service</a>
+      <a href="#" onclick="goPage('sms-terms');return false">SMS Terms</a>
+    </div>
+    <div class="footer__col">
+      <h4>Contact</h4>
+      <a href="mailto:aidenmarcotte0823@gmail.com">aidenmarcotte0823@gmail.com</a>
+      <a href="tel:+13802698070">(380) 269-8070</a>
+      <span style="font-size:15px;color:#cbd5e1">Balmoral Dr, Delaware, OH 43035</span>
+    </div>
+  </div>
+  <div class="footer__bottom">© 2026 Aiden Automations. All rights reserved.</div>
+</footer>
+
+<script>
+/* ===== DATA ===== */
+var automations=[
+  {cat:"Lead & Sales",title:"Missed Call Text-Back",headline:"Never Lose a Lead Because You Missed a Call.",desc:"When a customer calls and the business can't answer, an automatic text message can be sent immediately, letting the customer know they've been contacted and providing the next step.",flow:["Missed Call","Automatic SMS","Customer Responds","Team Follows Up"],best:"Plumbers, HVAC companies, electricians, contractors, salons, automotive businesses, home service companies, and other businesses that rely on phone calls.",cta:"Automate My Missed Calls"},
+  {cat:"Customer Retention",title:"Review Request Automation",headline:"Turn Completed Jobs Into More Reviews.",desc:"When a job or service is completed, an automated SMS or email can ask the customer to leave a review.",flow:["Job Completed","Review Request","Customer Leaves Review","Business Gets Feedback"],best:"Home services, salons, automotive businesses, contractors, local service businesses, and appointment-based businesses.",cta:"Automate My Reviews"},
+  {cat:"Appointments",title:"Booking & Appointment Reminders",headline:"Reduce Missed Appointments.",desc:"Automatically remind customers about upcoming appointments through SMS or email, with timing customized to your process.",flow:["Appointment Booked","Confirmation","Reminder","Appointment","Follow-Up"],best:"",cta:"Automate My Appointments"},
+  {cat:"Lead & Sales",featured:true,title:"Instant Lead Capture & Response",headline:"Respond to New Leads Before They Move On.",desc:"When a new lead enters your business, the information can automatically be captured, organized, and followed up with immediately.",flow:["Lead Submitted","CRM Created","Instant SMS/Email","Qualification","Team Notification","Appointment"],best:"",cta:"Automate My Lead Response"},
+  {cat:"Customer Retention",title:"Abandoned Cart Recovery",headline:"Recover Customers Who Didn't Finish Checking Out.",desc:"When a customer leaves an online cart without completing their purchase, an automated workflow can send a reminder and follow-up message.",flow:["Cart Abandoned","Wait","Reminder","Follow-Up","Purchase"],best:"",cta:"Recover My Abandoned Carts"},
+  {cat:"CRM & Operations",title:"CRM Pipeline Automation",headline:"Keep Your CRM Moving Automatically.",desc:"When a lead moves between pipeline stages, the system can update records, notify the right person, trigger follow-up, and keep information organized.",flow:["Stage Changes","Router","Update CRM","Notify Team","Trigger Workflow"],best:"",cta:"Automate My CRM"},
+  {cat:"AI Automation",title:"Support Ticket Auto-Routing",headline:"Send Every Request to the Right Person.",desc:"Incoming customer requests can be automatically categorized and routed to the correct department or employee.",flow:["Customer Message","AI Classification","Department","Assigned Employee","Response"],best:"",cta:"Automate My Support"},
+  {cat:"Content",title:"Content Repurposing",headline:"Turn One Piece of Content Into Multiple Pieces.",desc:"Use AI to transform one video, article, podcast, or social post into multiple content formats.",flow:["One Video","Short Clips","Social Posts","Email","Blog Content"],best:"",cta:"Automate My Content"},
+  {cat:"Integrations",title:"Internal Tool Syncing",headline:"Connect the Tools Your Business Already Uses.",desc:"When information changes in one system, automatically create or update the corresponding information in another system.",flow:["Tool A","Webhook/API","Automation","Tool B"],best:"",cta:"Connect My Tools"},
+  {cat:"CRM & Operations",title:"Client Onboarding Sequence",headline:"Automate Your New Client Experience.",desc:"When a customer becomes a client, automatically send welcome messages, instructions, forms, reminders, and onboarding information.",flow:["New Client","Welcome","Information","Forms","Follow-Up","Complete"],best:"",cta:"Automate My Onboarding"},
+  {cat:"AI Automation",title:"Voice AI Receptionist",headline:"Give Your Business an AI Receptionist.",desc:"An AI-powered voice receptionist can be configured to answer calls, handle approved common questions, collect information, and help with basic requests.",flow:["Incoming Call","AI Answers","Understands Request","Collects Details","Transfer or Book"],best:"",cta:"Build My AI Receptionist"},
+  {cat:"Lead & Sales",title:"Webinar & Event Follow-Up",headline:"Follow Up With Every Event Lead Automatically.",desc:"After a webinar, event, or online meeting, automatically send the appropriate email and SMS follow-up sequence.",flow:["Registration","Event","Attendance Data","Email","SMS","Follow-Up"],best:"",cta:"Automate My Event Follow-Up"}
+];
+var categories=["All","Lead & Sales","Customer Retention","Appointments","CRM & Operations","AI Automation","Content","Integrations"];
+var industries=["Real Estate","Home Services","HVAC","Plumbing","Electrical","Roofing","Automotive","Salons & Barbers","Dental Offices","Fitness Businesses","Photography","Local Service Businesses"];
+var faqs=[
+  ["What's a business automation?","A business automation is a workflow that uses software to complete repeatable steps—such as capturing a lead, updating a CRM, sending a reminder, or notifying a team member—with less manual work."],
+  ["How do I know what I should automate?","Start with repetitive, rules-based work that causes delays or gets missed. An automation audit can help map the process and identify practical opportunities."],
+  ["Can you connect the software I already use?","Often, yes. It depends on whether your tools support integrations, webhooks, or an API. Compatibility is confirmed before a workflow is proposed."],
+  ["Can you automate SMS and email follow-up?","Yes, when the selected tools support it and your contacts have provided the consent required for those messages."],
+  ["Can you build custom workflows?","Yes. Workflows are designed around your process, tools, goals, and agreed scope rather than a fixed template."],
+  ["Can automation use AI?","Yes, where it is useful and appropriate—for example, classification, drafting, or approved customer interactions. AI steps are defined and tested before launch."],
+  ["How long does an automation take to build?","Timing depends on the workflow, number of tools, access requirements, complexity, testing, and feedback. A timeline is provided with the written proposal."],
+  ["Do I need to change my current CRM?","Not necessarily. We first assess whether your current CRM supports the workflow you need before recommending any change."],
+  ["Can you maintain my automations after they're launched?","Ongoing monitoring and improvement can be included in the agreed service plan."],
+  ["How much does automation cost?","Pricing depends on the workflow, tools, complexity, and scope. You receive a written proposal before work begins."]
+];
+
+/* ===== PAGE NAVIGATION ===== */
+function goPage(name){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  var el=document.getElementById('page-'+name);
+  if(el) el.classList.add('active');
+  window.scrollTo(0,0);
+  document.getElementById('mobileNav').style.display='none';
+  updateActiveNav(name);
+  setTimeout(initReveal,50);
+}
+function updateActiveNav(name){
+  document.querySelectorAll('.nav a').forEach(function(a){
+    a.classList.remove('active');
+    if(a.getAttribute('onclick')&&a.getAttribute('onclick').indexOf(name)>-1) a.classList.add('active');
+  });
+}
+function toggleMenu(){
+  var mn=document.getElementById('mobileNav');
+  mn.style.display=mn.style.display==='flex'?'none':'flex';
+}
+
+/* ===== FAQ ===== */
+function renderFaq(){
+  var html='';
+  faqs.forEach(function(f,i){
+    html+='<div class="faq-item"><button class="faq-q" onclick="toggleFaq('+i+')">'+f[0]+'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a"><p>'+f[1]+'</p></div></div>';
+  });
+  document.getElementById('faqList').innerHTML=html;
+}
+function toggleFaq(i){
+  var items=document.querySelectorAll('.faq-item');
+  items.forEach(function(item,j){if(j!==i) item.classList.remove('open')});
+  items[i].classList.toggle('open');
+}
+
+/* ===== AUTOMATIONS ===== */
+function renderFilters(){
+  var html='';
+  categories.forEach(function(c){
+    html+='<button class="filter-btn'+(c==='All'?' active':'')+'" onclick="filterAuto(\''+c+'\')">'+c+'</button>';
+  });
+  document.getElementById('filters').innerHTML=html;
+}
+function renderAuto(filter){
+  var list=filter==='All'?automations:automations.filter(function(a){return a.cat===filter});
+  var html='';
+  list.forEach(function(a){
+    var flowHtml=a.flow.map(function(f,i){return '<span>'+(i>0?'→ ':'')+f+'</span>'}).join('');
+    var bestHtml=a.best?'<p class="auto-card__best"><strong>Best for: </strong>'+a.best+'</p>':'';
+    html+='<article class="auto-card'+(a.featured?' auto-card--featured':'')+'">'+
+      '<div class="auto-card__head"><div class="auto-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div><span class="auto-card__cat">'+a.cat+'</span></div>'+
+      '<h3>'+a.headline+'</h3><p>'+a.desc+'</p>'+
+      '<div class="auto-card__flow">'+flowHtml+'</div>'+bestHtml+
+      '<a class="auto-card__cta" href="#" onclick="goPage(\'contact\');return false">'+a.cta+' →</a></article>';
+  });
+  document.getElementById('autoGrid').innerHTML=html;
+  setTimeout(initReveal,50);
+}
+function filterAuto(cat){
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});
+  event.target.classList.add('active');
+  renderAuto(cat);
+}
+
+/* ===== INDUSTRIES ===== */
+function renderIndustries(){
+  var html='';
+  industries.forEach(function(ind){
+    html+='<article class="ind-card"><div class="ind-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg></div><h3>'+ind+'</h3><p>An example of a business that can benefit from faster lead response, consistent follow-up, and connected operations.</p><a href="#" onclick="goPage(\'contact\');return false">Discuss your workflow →</a></article>';
+  });
+  document.getElementById('indGrid').innerHTML=html;
+  setTimeout(initReveal,50);
+}
+
+/* ===== CONTACT FORM ===== */
+function showSuccess(){
+  document.getElementById('formSuccess').style.display='block';
+}
+
+/* ===== SCROLL REVEAL ===== */
+function initReveal(){
+  var els=document.querySelectorAll('.reveal:not(.visible)');
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}
+    });
+  },{threshold:0.1});
+  els.forEach(function(el){observer.observe(el)});
+}
+
+/* ===== INIT ===== */
+function autoReveal(){
+  var sels='.section h2,.section h3,.section p:not(.eyebrow),.section .card,.section .auto-card,.section .ind-card,.section .process-item,.section .lead-flow__step,.section .pricing-card,.section .faq-item,.section .cta-banner,.section .contact-detail,.section .contact-form,.section .legal-body,.section .about-body,.section .about-aside,.section .btn,.page-hero h1,.page-hero p,.page-hero .eyebrow,.section .eyebrow,.section-heading';
+  document.querySelectorAll(sels).forEach(function(el){
+    if(!el.classList.contains('reveal')&&!el.closest('.reveal')&&!el.classList.contains('visible')) el.classList.add('reveal');
+  });
+}
+function initReveal(){
+  autoReveal();
+  var els=document.querySelectorAll('.reveal:not(.visible)');
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(e,i){
+      if(e.isIntersecting){
+        var idx=Array.prototype.indexOf.call(els,e.target);
+        setTimeout(function(){e.target.classList.add('visible')},Math.min(idx%8,5)*80);
+        observer.unobserve(e.target);
+      }
+    });
+  },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){observer.observe(el)});
+}
+renderFaq();
+renderFilters();
+renderAuto('All');
+renderIndustries();
+initReveal();
+updateActiveNav('home');
+</script>
+</body>
+</html>
